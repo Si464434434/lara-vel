@@ -1,0 +1,115 @@
+:root {
+    --bg: #f3f5f9;
+    --text: #172032;
+    --card: #ffffff;
+    --sidebar: #102542;
+    --sidebar-text: #dfe8f7;
+    --sidebar-active: #1f4e8c;
+}
+
+html[data-theme='dark'] {
+    --bg: #0f1724;
+    --text: #dfe8f7;
+    --card: #1b2638;
+    --sidebar: #0a1220;
+    --sidebar-text: #c5d1e8;
+    --sidebar-active: #2a5fa1;
+}
+
+body {
+    background: radial-gradient(circle at 10% 10%, #eef3ff, transparent 30%), var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.auth-bg {
+    background: linear-gradient(130deg, #15396b, #1e6bb8 45%, #8ac0ff);
+}
+
+.layout-wrap {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background: var(--sidebar);
+    color: var(--sidebar-text);
+    padding: 1rem;
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 200;
+    transform: translateX(0);
+    transition: transform 0.3s ease;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.sidebar .nav-link {
+    color: var(--sidebar-text);
+    border-radius: 0.6rem;
+    padding: 0.55rem 0.8rem;
+}
+
+.sidebar .nav-link.active,
+.sidebar .nav-link:hover {
+    background: var(--sidebar-active);
+    color: #fff;
+}
+
+.main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    background: var(--card);
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.card,
+.table,
+.form-control,
+.form-select {
+    background-color: var(--card) !important;
+    color: var(--text) !important;
+}
+
+.table td,
+.table th {
+    color: var(--text);
+}
+
+.stats-card {
+    border: 0;
+    border-left: 5px solid #1e6bb8;
+    box-shadow: 0 10px 25px rgba(2, 20, 58, 0.08);
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-105%);
+    }
+
+    .sidebar.show {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+}
